@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nova Admin — Menu & Site Manager</title>
+    <style>
+      :root {
+        --ink: #0b1d26;
+        --shell: #f5f0e6;
+        --sand: #e8dfd0;
+        --ember: #e89b3c;
+        --ember-deep: #b86a12;
+        --card: #ffffff;
+        --border: rgba(11, 29, 38, 0.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--shell);
+        color: var(--ink);
+        line-height: 1.45;
+      }
+      button, input, textarea, select { font: inherit; }
+      .topbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--ink); color: var(--shell);
+        padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; }
+      .brand span { color: var(--ember); }
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .btn {
+        border: 1px solid transparent; border-radius: 999px; padding: 8px 16px;
+        font-weight: 600; font-size: 0.875rem; cursor: pointer; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .btn-ember { background: var(--ember); color: var(--ink); }
+      .btn-ink { background: var(--ink); color: var(--shell); }
+      .btn-line { background: transparent; border-color: var(--border); color: var(--ink); }
+      .btn-line-light { background: transparent; border-color: rgba(245,240,230,0.3); color: var(--shell); }
+      .btn-danger { background: #b91c1c; color: #fff; }
+      .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+      .tab {
+        background: transparent; border: none; padding: 8px 16px; border-radius: 999px;
+        font-weight: 600; cursor: pointer; color: rgba(11,29,38,0.65);
+      }
+      .tab.active { background: var(--ink); color: var(--shell); }
+      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+      .card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--sand); }
+      .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+      .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--sand); }
+      .badge-draft { background: #fef3c7; color: #92400e; }
+      label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: rgba(11,29,38,0.8); }
+      input[type="text"], input[type="number"], input[type="password"], input[type="email"], input[type="url"], textarea, select {
+        width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+      }
+      .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+      .toast {
+        position: fixed; bottom: 20px; right: 20px; z-index: 50;
+        background: var(--ink); color: var(--shell); padding: 12px 18px; border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25); display: none;
+      }
+      dialog {
+        border: none; border-radius: 18px; padding: 0; width: min(640px, 94vw);
+        box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      }
+      dialog::backdrop { background: rgba(11,29,38,0.65); backdrop-filter: blur(4px); }
+      .modal-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+      .modal-body { padding: 20px; max-height: 75vh; overflow-y: auto; }
+      .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+      .login-wrap { max-width: 380px; margin: 12vh auto; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Nova <span>Admin</span></div>
+      <div class="row" id="topbar-actions" hidden>
+        <a href="http://localhost:4321/menu/" target="_blank" class="btn btn-line-light">Preview Menu ↗</a>
+        <button type="button" class="btn btn-ember" id="btn-build">Publish / Build Site</button>
+        <button type="button" class="btn btn-line-light" id="btn-logout">Log out</button>
+      </div>
+    </header>
+
+    <!-- Login View -->
+    <main class="container login-wrap" id="login-view">
+      <div class="panel">
+        <h1 style="margin-top:0">Sign in to Nova Admin</h1>
+        <p style="font-size:0.9rem;opacity:.75">Manage menu items, prices, dish photos, and restaurant details.</p>
+        <form id="login-form">
+          <div style="margin-bottom:14px">
+            <label for="login-pass">Admin Password</label>
+            <input id="login-pass" type="password" required placeholder="Enter password (default: nova2026)" />
+          </div>
+          <button type="submit" class="btn btn-ink" style="width:100%;justify-content:center">Sign in</button>
+          <p id="login-err" style="color:#b91c1c;font-size:0.85rem;margin-top:10px" hidden></p>
+        </form>
+      </div>
+    </main>
+
+    <!-- App View -->
+    <main class="container" id="app-view" hidden>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="menu">Menu &amp; Pricing</button>
+        <button type="button" class="tab" data-tab="site">Restaurant Details</button>
+      </div>
+
+      <!-- Menu Tab -->
+      <section id="tab-menu">
+        <div class="panel">
+          <div class="row" style="justify-content:space-between;margin-bottom:14px">
+            <h2 style="margin:0">Menu Notes &amp; Categories</h2>
+            <div class="row">
+              <button type="button" class="btn btn-line" id="btn-add-cat">+ Add Category</button>
+              <button type="button" class="btn btn-ember" id="btn-save-menu">Save All Menu Changes</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="menu-price-note">Price / Service Charge Note</label>
+              <input id="menu-price-note" type="text" />
+            </div>
+            <div>
+              <label for="menu-market-note">Fresh Catch / Grill Note</label>
+              <input id="menu-market-note" type="text" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row" style="justify-content:space-between;margin-bottom:16px">
+            <div class="row">
+              <label for="cat-select" style="margin:0">Category:</label>
+              <select id="cat-select" style="width:auto;min-width:220px"></select>
+            </div>
+            <button type="button" class="btn btn-ink" id="btn-add-item">+ Add Dish</button>
+          </div>
+          <div id="cat-meta" class="form-grid" style="margin-bottom:18px"></div>
+          <div class="grid" id="items-grid"></div>
+        </div>
+      </section>
+
+      <!-- Site Tab -->
+      <section id="tab-site" hidden>
+        <div class="panel">
+          <div class="row" style="justify-content:space-between;margin-bottom:16px">
+            <h2 style="margin:0">Business &amp; Contact Details</h2>
+            <button type="button" class="btn btn-ember" id="btn-save-site">Save Site Details</button>
+          </div>
+          <div class="form-grid" id="site-fields"></div>
+
+          <h3 style="margin:24px 0 10px">Opening Hours</h3>
+          <div id="hours-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px"></div>
+          <button type="button" class="btn btn-line" id="btn-add-hour">+ Add Hours Row</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit Item Modal -->
+    <dialog id="item-modal">
+      <form id="item-form">
+        <div class="modal-head">
+          <h3 id="modal-title" style="margin:0">Edit Dish</h3>
+          <button type="button" class="btn btn-line" id="btn-close-modal">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div>
+              <label for="f-name">Dish Name *</label>
+              <input id="f-name" type="text" required />
+            </div>
+            <div>
+              <label for="f-badge">Badge (optional)</label>
+              <input id="f-badge" type="text" placeholder="e.g. Chef's Special" />
+            </div>
+            <div>
+              <label for="f-price">Price (LKR number)</label>
+              <input id="f-price" type="number" min="0" step="1" placeholder="Leave blank for Day Price" />
+            </div>
+            <div>
+              <label for="f-price-label">Price Label (if no number)</label>
+              <input id="f-price-label" type="text" placeholder="e.g. Day Price" />
+            </div>
+            <div>
+              <label for="f-unit">Unit (optional)</label>
+              <input id="f-unit" type="text" placeholder="e.g. 50ml, 150ml, 2 cups" />
+            </div>
+            <div>
+              <label for="f-verified">Status</label>
+              <label style="display:flex;align-items:center;gap:8px;font-weight:500;padding-top:6px">
+                <input id="f-verified" type="checkbox" checked /> Published (live on menu)
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <label for="f-desc">Description</label>
+            <textarea id="f-desc" rows="2"></textarea>
+          </div>
+
+          <div style="margin-top:14px">
+            <label>Dietary Tags</label>
+            <div class="row" id="f-dietary">
+              <label><input type="checkbox" value="vegetarian" /> Vegetarian</label>
+              <label><input type="checkbox" value="vegan" /> Vegan</label>
+              <label><input type="checkbox" value="spicy" /> Spicy</label>
+              <label><input type="checkbox" value="contains-nuts" /> Contains nuts</label>
+              <label><input type="checkbox" value="gluten-free" /> Gluten-free</label>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+            <label>Dish Image</label>
+            <div class="row" style="align-items:flex-start">
+              <img id="f-img-preview" src="" alt="" style="width:120px;height:90px;object-fit:cover;border-radius:10px;background:var(--sand)" />
+              <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px">
+                <select id="f-image-path"></select>
+                <div>
+                  <label for="f-upload" class="btn btn-line" style="display:inline-flex">Upload New Photo...</label>
+                  <input id="f-upload" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-line" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="btn btn-ink">Apply</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      let menuData = { priceNote: "", marketNote: "", categories: [] };
+      let siteData = {};
+      let allImages = [];
+      let activeCatIdx = 0;
+      let editingItemIdx = -1;
+
+      function toast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        clearTimeout(el._t);
+        el._t = setTimeout(() => (el.style.display = "none"), 3200);
+      }
+
+      async function api(url, opts = {}) {
+        const res = await fetch(url, {
+          headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+          ...opts,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      async function boot() {
+        const me = await api("/api/me");
+        if (me.authenticated) {
+          $("#login-view").hidden = true;
+          $("#app-view").hidden = false;
+          $("#topbar-actions").hidden = false;
+          await loadAll();
+        }
+      }
+
+      async function loadAll() {
+        const [m, s, imgs] = await Promise.all([api("/api/menu"), api("/api/site"), api("/api/images")]);
+        menuData = m;
+        siteData = s;
+        allImages = imgs.images || [];
+        renderMenu();
+        renderSite();
+      }
+
+      function renderMenu() {
+        $("#menu-price-note").value = menuData.priceNote || "";
+        $("#menu-market-note").value = menuData.marketNote || "";
+        const sel = $("#cat-select");
+        sel.innerHTML = menuData.categories
+          .map((c, i) => `<option value="${i}" ${i === activeCatIdx ? "selected" : ""}>${c.title} (${c.items.length})</option>`)
+          .join("");
+
+        const cat = menuData.categories[activeCatIdx];
+        if (!cat) {
+          $("#cat-meta").innerHTML = "";
+          $("#items-grid").innerHTML = "<p>No categories yet.</p>";
+          return;
+        }
+        $("#cat-meta").innerHTML = `
+          <div><label>Category Title</label><input type="text" id="cat-title" value="${cat.title || ""}" /></div>
+          <div><label>Category Intro</label><input type="text" id="cat-intro" value="${cat.intro || ""}" /></div>
+        `;
+        $("#cat-title").oninput = (e) => { cat.title = e.target.value; sel.options[activeCatIdx].textContent = `${cat.title} (${cat.items.length})`; };
+        $("#cat-intro").oninput = (e) => { cat.intro = e.target.value; };
+
+        $("#items-grid").innerHTML = cat.items
+          .map((it, idx) => {
+            const price = typeof it.price === "number" ? `LKR ${it.price.toLocaleString("en-US")}` : (it.priceLabel || "Price TBC");
+            const imgSrc = it.imagePath ? `/assets/${encodeURIComponent(it.imagePath).replace(/%2F/g, "/")}` : "";
+            return `
+              <article class="card">
+                ${imgSrc ? `<img src="${imgSrc}" alt="" loading="lazy" />` : `<div style="aspect-ratio:4/3;background:var(--sand)"></div>`}
+                <div class="card-body">
+                  <div>
+                    <div class="row" style="justify-content:space-between">
+                      <strong>${it.name}</strong>
+                      <span class="badge ${it.verified ? "" : "badge-draft"}">${it.verified ? "Live" : "Draft"}</span>
+                    </div>
+                    ${it.description ? `<p style="font-size:0.85rem;opacity:.75;margin:6px 0 0">${it.description}</p>` : ""}
+                  </div>
+                  <div class="row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:10px">
+                    <strong>${price} ${it.unit ? `<small style="opacity:.65">${it.unit}</small>` : ""}</strong>
+                    <div class="row">
+                      <button type="button" class="btn btn-line" onclick="openModal(${idx})">Edit</button>
+                      <button type="button" class="btn btn-danger" onclick="deleteItem(${idx})">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      window.openModal = (idx) => {
+        editingItemIdx = idx;
+        const cat = menuData.categories[activeCatIdx];
+        const it = idx >= 0 ? cat.items[idx] : { name: "", description: "", verified: true, dietary: [] };
+        $("#modal-title").textContent = idx >= 0 ? `Edit: ${it.name}` : "Add New Dish";
+        $("#f-name").value = it.name || "";
+        $("#f-badge").value = it.badge || "";
+        $("#f-price").value = typeof it.price === "number" ? it.price : "";
+        $("#f-price-label").value = it.priceLabel || "";
+        $("#f-unit").value = it.unit || "";
+        $("#f-verified").checked = it.verified !== false;
+        $("#f-desc").value = it.description || "";
+        document.querySelectorAll("#f-dietary input").forEach((cb) => {
+          cb.checked = Array.isArray(it.dietary) && it.dietary.includes(cb.value);
+        });
+        const imgSel = $("#f-image-path");
+        imgSel.innerHTML = `<option value="">-- No image --</option>` + allImages.map((p) => `<option value="${p}" ${p === it.imagePath ? "selected" : ""}>${p}</option>`).join("");
+        updatePreview(it.imagePath || "");
+        $("#item-modal").showModal();
+      };
+
+      function updatePreview(p) {
+        $("#f-img-preview").src = p ? `/assets/${encodeURIComponent(p).replace(/%2F/g, "/")}` : "";
+      }
+      $("#f-image-path").onchange = (e) => updatePreview(e.target.value);
+
+      $("#f-upload").onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const res = await api("/api/upload", {
+              method: "POST",
+              body: JSON.stringify({ filename: file.name, dataUrl: reader.result }),
+            });
+            if (!allImages.includes(res.imagePath)) allImages.push(res.imagePath);
+            const imgSel = $("#f-image-path");
+            imgSel.innerHTML = `<option value="">-- No image --</option>` + allImages.map((p) => `<option value="${p}" ${p === res.imagePath ? "selected" : ""}>${p}</option>`).join("");
+            imgSel.value = res.imagePath;
+            updatePreview(res.imagePath);
+            toast("Image uploaded! Click Apply & Save Menu Changes.");
+          } catch (err) {
+            toast("Upload failed: " + err.message);
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+
+      $("#item-form").onsubmit = (e) => {
+        e.preventDefault();
+        const priceRaw = $("#f-price").value.trim();
+        const priceNum = priceRaw === "" ? undefined : Number(priceRaw);
+        const dietary = [...document.querySelectorAll("#f-dietary input:checked")].map((c) => c.value);
+        const item = {
+          name: $("#f-name").value.trim(),
+          description: $("#f-desc").value.trim() || undefined,
+          price: Number.isFinite(priceNum) ? priceNum : undefined,
+          priceLabel: $("#f-price-label").value.trim() || undefined,
+          unit: $("#f-unit").value.trim() || undefined,
+          badge: $("#f-badge").value.trim() || undefined,
+          imagePath: $("#f-image-path").value || undefined,
+          imageAlt: $("#f-name").value.trim(),
+          dietary: dietary.length ? dietary : undefined,
+          verified: $("#f-verified").checked,
+        };
+        const cat = menuData.categories[activeCatIdx];
+        if (editingItemIdx >= 0) cat.items[editingItemIdx] = item;
+        else cat.items.push(item);
+        $("#item-modal").close();
+        renderMenu();
+        toast("Updated in draft. Click 'Save All Menu Changes' to write to disk.");
+      };
+
+      window.deleteItem = (idx) => {
+        const cat = menuData.categories[activeCatIdx];
+        if (!confirm(`Delete "${cat.items[idx].name}"?`)) return;
+        cat.items.splice(idx, 1);
+        renderMenu();
+      };
+
+      function renderSite() {
+        const fields = [
+          ["name", "Restaurant Name"],
+          ["phoneDisplay", "Phone (Display)"],
+          ["phoneE164", "Phone (E.164)"],
+          ["whatsapp", "WhatsApp Number (digits)"],
+          ["email", "Email"],
+          ["landmark", "Landmark"],
+          ["hoursNote", "Hours Note"],
+          ["googleProfileUrl", "Google Profile URL"],
+          ["tripadvisorUrl", "Tripadvisor URL"],
+        ];
+        $("#site-fields").innerHTML = fields
+          .map(([k, label]) => `<div><label>${label}</label><input type="text" data-site-key="${k}" value="${siteData[k] ?? ""}" /></div>`)
+          .join("");
+        renderHours();
+      }
+
+      function renderHours() {
+        const list = $("#hours-list");
+        const rows = siteData.hours || [];
+        list.innerHTML = rows
+          .map(
+            (h, i) => `
+          <div class="row">
+            <input type="text" placeholder="Days (e.g. Mon - Sun)" value="${h.days || ""}" onchange="siteData.hours[${i}].days=this.value" style="flex:2;min-width:160px" />
+            <input type="text" placeholder="Open (10:00)" value="${h.open || ""}" onchange="siteData.hours[${i}].open=this.value" style="width:110px" />
+            <input type="text" placeholder="Close (22:00)" value="${h.close || ""}" onchange="siteData.hours[${i}].close=this.value" style="width:110px" />
+            <button type="button" class="btn btn-danger" onclick="siteData.hours.splice(${i},1);renderHours()">Remove</button>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      $("#btn-add-hour").onclick = () => {
+        siteData.hours = siteData.hours || [];
+        siteData.hours.push({ days: "Monday – Sunday", open: "10:00", close: "22:00" });
+        renderHours();
+      };
+
+      $("#btn-save-menu").onclick = async () => {
+        menuData.priceNote = $("#menu-price-note").value.trim() || null;
+        menuData.marketNote = $("#menu-market-note").value.trim() || null;
+        await api("/api/menu", { method: "PUT", body: JSON.stringify(menuData) });
+        toast("Menu saved to src/data/menu-data.json!");
+      };
+
+      $("#btn-save-site").onclick = async () => {
+        document.querySelectorAll("[data-site-key]").forEach((inp) => {
+          const val = inp.value.trim();
+          siteData[inp.dataset.siteKey] = val === "" && inp.dataset.siteKey === "hoursNote" ? null : val;
+        });
+        await api("/api/site", { method: "PUT", body: JSON.stringify(siteData) });
+        toast("Site details saved to src/data/site-data.json!");
+      };
+
+      $("#btn-add-cat").onclick = () => {
+        const title = prompt("New category title:");
+        if (!title) return;
+        const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        menuData.categories.push({ id, title, intro: "", items: [] });
+        activeCatIdx = menuData.categories.length - 1;
+        renderMenu();
+      };
+
+      $("#btn-add-item").onclick = () => openModal(-1);
+      $("#cat-select").onchange = (e) => { activeCatIdx = Number(e.target.value); renderMenu(); };
+      $("#btn-close-modal").onclick = () => $("#item-modal").close();
+      $("#btn-cancel-modal").onclick = () => $("#item-modal").close();
+
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.onclick = () => {
+          document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+          t.classList.add("active");
+          $("#tab-menu").hidden = t.dataset.tab !== "menu";
+          $("#tab-site").hidden = t.dataset.tab !== "site";
+        };
+      });
+
+      $("#login-form").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await api("/api/login", { method: "POST", body: JSON.stringify({ password: $("#login-pass").value }) });
+          location.reload();
+        } catch (err) {
+          $("#login-err").textContent = err.message;
+          $("#login-err").hidden = false;
+        }
+      };
+
+      $("#btn-logout").onclick = async () => {
+        await api("/api/logout", { method: "POST" });
+        location.reload();
+      };
+
+      $("#btn-build").onclick = async () => {
+        const btn = $("#btn-build");
+        btn.disabled = true;
+        btn.textContent = "Building...";
+        try {
+          await api("/api/build", { method: "POST" });
+          toast("Production build complete in dist/!");
+        } catch (err) {
+          toast("Build failed: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Publish / Build Site";
+        }
+      };
+
+      boot();
+    </script>
+  </body>
+</html>

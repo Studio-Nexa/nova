@@ -8,8 +8,8 @@ import { site } from "@/data/site";
 interface Props {
   title: string;
   description: string;
-  /** "home" enables homepage section links (#gallery etc.) */
-  page: "home" | "menu" | "other";
+  /** "home" enables homepage section links (#about etc.) */
+  page: "home" | "menu" | "gallery" | "other";
   /** Absolute or root-relative image for social cards */
   ogImage?: string;
   jsonLd?: Record<string, unknown>;

@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { whatsappUrl } from "@/data/site";
+import novaCrab from "@/assets/nova-crab.png";
 
-interface Props { page: "home" | "menu" | "other" }
+interface Props { page: "home" | "menu" | "gallery" | "other" }
 const { page } = Astro.props;
 const home = page === "home";
 const h = (id: string) => (home ? `#${id}` : `/#${id}`);
@@ -9,7 +11,7 @@ const h = (id: string) => (home ? `#${id}` : `/#${id}`);
 const links = [
   { label: "Home", href: home ? "#home" : "/", spy: "home" },
   { label: "Menu", href: "/menu/", current: page === "menu" },
-  { label: "Gallery", href: h("gallery"), spy: "gallery" },
+  { label: "Gallery", href: "/gallery/", current: page === "gallery" },
   { label: "About", href: h("about"), spy: "about" },
   { label: "Contact", href: h("contact"), spy: "contact" },
 ];
@@ -24,7 +26,8 @@ const links = [
   <div
     class="header-bar mx-auto flex h-14 max-w-[88rem] items-center justify-between rounded-full pl-5 pr-2 text-foam transition-[background-color,box-shadow,backdrop-filter] duration-500 sm:h-16 sm:pl-7"
   >
-    <a href={home ? "#home" : "/"} class="group flex items-baseline gap-2.5" aria-label="Nova Seafood Restaurant — home">
+    <a href={home ? "#home" : "/"} class="group flex items-center gap-2.5" aria-label="Nova Seafood Restaurant — home">
+      <Image src={novaCrab} alt="" width={34} height={28} class="h-7 w-auto shrink-0 object-contain" loading="eager" />
       <span class="display text-[1.9rem] italic leading-none sm:text-[2.1rem]">Nova</span>
       <span class="hidden text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-foam/70 sm:inline">Seafood · Bentota</span>
     </a>

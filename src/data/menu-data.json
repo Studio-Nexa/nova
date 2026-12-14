@@ -1,0 +1,577 @@
+{
+  "priceNote": "No tax — 10% service charge only.",
+  "marketNote": "All Grill Seafood includes Coconut Roti, Garlic Butter Sauce, Tomato Salad & Vegetable Fried Rice.",
+  "categories": [
+    {
+      "id": "starters",
+      "title": "Starters",
+      "intro": "Soups, fresh coastal salads, and light bites to open your meal.",
+      "items": [
+        {
+          "name": "Fresh Tomato Gazpacho",
+          "description": "Fresh tomato, basil & cucumber.",
+          "price": 1550,
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Mixed Vegetable Creamy Soup",
+          "description": "Creamy mixed vegetables with chickpeas.",
+          "price": 1550,
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Creamy Mixed Seafood Soup",
+          "description": "Mixed seafood in a creamy soup with fresh parsley.",
+          "price": 1750,
+          "imagePath": "seafood-soup.jpg",
+          "imageAlt": "Creamy mixed seafood soup with prawns and herbs",
+          "verified": true
+        },
+        {
+          "name": "Potato & Chicken Cream Soup",
+          "description": "Creamy potato & chicken soup with cowpeas.",
+          "price": 1550,
+          "verified": true
+        },
+        {
+          "name": "Nova Green Asian Mixed Seafood Salad",
+          "description": "Mixed seafood, fresh green salad & vegetables with homemade lime & chilli dressing.",
+          "price": 1650,
+          "imagePath": "seafood-salad.jpg",
+          "imageAlt": "Mixed seafood salad with prawns, squid and fresh vegetables",
+          "verified": true
+        },
+        {
+          "name": "Sri Lankan Avocado Salad",
+          "description": "Avocado, cucumber & tomato with homemade Thousand Island dressing.",
+          "price": 1650,
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Crispy Batter-Fried Prawns",
+          "description": "Golden fried prawns with fresh salsa salad & homemade tartar sauce.",
+          "price": 1550,
+          "imagePath": "grilled-prawns.jpg",
+          "imageAlt": "Golden prawns served with salad",
+          "verified": true
+        },
+        {
+          "name": "Thai Green Beef Salad",
+          "description": "Tender beef with tomato & fresh pineapple in Thai green dressing.",
+          "price": 1650,
+          "verified": true
+        },
+        {
+          "name": "Prawn Cocktail",
+          "description": "Chilled prawns with avocado & homemade cocktail sauce.",
+          "price": 1550,
+          "imagePath": "prawn-cocktail.jpg",
+          "imageAlt": "Chilled prawn cocktail served in a glass",
+          "verified": true
+        },
+        {
+          "name": "Tuna & Mango Salad",
+          "description": "Fresh tuna & mango with homemade mayonnaise dressing.",
+          "price": 1700,
+          "badge": "Chef's Special",
+          "imagePath": "tuna-steak.jpg",
+          "imageAlt": "Fresh tuna dish served at Nova",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "grill-seafood",
+      "title": "Grill Seafood",
+      "intro": "Our host brings the fresh catch to your table to explain the taste profile, cooking style, and day price. Includes Coconut Roti, Garlic Butter Sauce, Tomato Salad, and Vegetable Fried Rice.",
+      "items": [
+        {
+          "name": "Lobster",
+          "description": "Fresh whole lobster, grilled to order with garlic butter.",
+          "priceLabel": "Day Price",
+          "imagePath": "lobster.jpg",
+          "imageAlt": "Whole grilled lobster",
+          "verified": true
+        },
+        {
+          "name": "King Prawns",
+          "description": "Fresh king prawns grilled over the flame.",
+          "priceLabel": "Day Price",
+          "imagePath": "gallery/food-king-prawns-rice.jpg",
+          "imageAlt": "Grilled king prawns with rice",
+          "verified": true
+        },
+        {
+          "name": "Tiger Prawns",
+          "description": "Large tiger prawns, chargrilled with herbs and garlic.",
+          "priceLabel": "Day Price",
+          "imagePath": "gallery/food-tiger-prawns.jpg",
+          "imageAlt": "Grilled tiger prawns",
+          "verified": true
+        },
+        {
+          "name": "Jumbo Prawns",
+          "description": "Jumbo prawns cooked to your preference.",
+          "priceLabel": "Day Price",
+          "imagePath": "grilled-prawns.jpg",
+          "imageAlt": "Grilled jumbo prawns",
+          "verified": true
+        },
+        {
+          "name": "Crab",
+          "description": "Fresh lagoon crab, grilled or spiced to order.",
+          "priceLabel": "Day Price",
+          "imagePath": "chilli-crab.jpg",
+          "imageAlt": "Whole crab served on a platter",
+          "verified": true
+        },
+        {
+          "name": "Mullet Fish",
+          "description": "Whole fresh mullet fish, grilled with local spices.",
+          "priceLabel": "Day Price",
+          "imagePath": "gallery/food-snapper-lime-herbs.jpg",
+          "imageAlt": "Whole grilled fish with lime and herbs",
+          "verified": true
+        },
+        {
+          "name": "Para Fish (Trevally)",
+          "description": "Fresh trevally grilled whole and served with sides.",
+          "priceLabel": "Day Price",
+          "imagePath": "grilled-fish.jpg",
+          "imageAlt": "Whole grilled fish with rice",
+          "verified": true
+        },
+        {
+          "name": "Tuna Steak",
+          "description": "Fresh local tuna steak seared to order.",
+          "priceLabel": "Day Price",
+          "imagePath": "tuna-steak.jpg",
+          "imageAlt": "Grilled tuna steak with rice and sauces",
+          "verified": true
+        },
+        {
+          "name": "Seerfish Steak",
+          "description": "Fresh seerfish steak grilled with garlic and herbs.",
+          "priceLabel": "Day Price",
+          "imagePath": "snapper.jpg",
+          "imageAlt": "Fresh grilled fish",
+          "verified": true
+        },
+        {
+          "name": "Calamari",
+          "description": "Tender fresh calamari grilled with lime and herbs.",
+          "priceLabel": "Day Price",
+          "imagePath": "gallery/food-new-crab-calamari.jpg",
+          "imageAlt": "Grilled calamari rings, crab and prawns",
+          "verified": true
+        },
+        {
+          "name": "Mix Seafood Platter (Large / Small)",
+          "description": "Assorted fresh catch platter for sharing.",
+          "priceLabel": "Day Price",
+          "badge": "Sharing",
+          "imagePath": "crab-platter.jpg",
+          "imageAlt": "Mixed seafood platter for sharing",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "main-menu",
+      "title": "Main Menu",
+      "intro": "Signature Sri Lankan curries, grilled mains, and coastal favourites.",
+      "items": [
+        {
+          "name": "White Fish Fillet",
+          "description": "Served with mix vegetable fried rice, coleslaw salad, and kaha sauce.",
+          "price": 3400,
+          "imagePath": "hero-snapper.jpg",
+          "imageAlt": "Fish fillet with rice and sauce",
+          "verified": true
+        },
+        {
+          "name": "Beef Steak",
+          "description": "Pan-fried potato rösti with green local vegetables.",
+          "price": 3850,
+          "verified": true
+        },
+        {
+          "name": "Grill Stick Prawns",
+          "description": "Served with pan-fried potato, vegetables and salsa salad.",
+          "price": 3450,
+          "imagePath": "gallery/food-prawn-skewers.jpg",
+          "imageAlt": "Grilled prawn skewers on a bed of vegetables",
+          "verified": true
+        },
+        {
+          "name": "Mix Seafood Spaghetti",
+          "description": "With white wine coconut cream sauce.",
+          "price": 3550,
+          "imagePath": "seafood-pasta.jpg",
+          "imageAlt": "Mix seafood spaghetti topped with parsley",
+          "verified": true
+        },
+        {
+          "name": "Grill Chicken Breast",
+          "description": "Served with Bloody Mary spaghetti.",
+          "price": 3200,
+          "verified": true
+        },
+        {
+          "name": "Traditional Beef Curry",
+          "description": "Served with white rice and shredded coconut.",
+          "price": 3750,
+          "verified": true
+        },
+        {
+          "name": "Sri Lankan Organic Village Vegetable Curry",
+          "description": "Served with rice, mango chutney and papadam.",
+          "price": 2800,
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Sri Lankan Style Spicy Fish Curry",
+          "description": "With brinjal moju, salsa salad and rice.",
+          "price": 3400,
+          "dietary": [
+            "spicy"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Thai Coconut Mix Seafood Curry",
+          "description": "Served with Malay achcharu, rice and papadam.",
+          "price": 3400,
+          "verified": true
+        },
+        {
+          "name": "Sri Lankan Style Coconut Milk Prawn Curry",
+          "description": "With rice, mango chutney and salsa salad.",
+          "price": 3550,
+          "imagePath": "prawn-curry.jpg",
+          "imageAlt": "Sri Lankan coconut milk prawn curry",
+          "verified": true
+        },
+        {
+          "name": "Sri Lankan Style Thosa Burrito",
+          "description": "Sri Lankan style thosa burrito filled with mix seafood.",
+          "price": 3350,
+          "verified": true
+        },
+        {
+          "name": "Nova Bentota Seafood Shakshuka",
+          "description": "Our signature coastal seafood shakshuka.",
+          "price": 2950,
+          "badge": "Chef's Special",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "title": "Desserts",
+      "intro": "Sri Lankan classics and tropical ice cream desserts.",
+      "items": [
+        {
+          "name": "Sri Lankan Mix Fruit Salad",
+          "description": "Fresh tropical fruits with bee honey and lime.",
+          "price": 1250,
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Watalappan with Roasted Cashew",
+          "description": "Traditional Sri Lankan jaggery & coconut custard topped with roasted cashews.",
+          "price": 1200,
+          "dietary": [
+            "vegetarian",
+            "contains-nuts"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Sri Lankan Pineapple Pudding",
+          "description": "Warm spiced pineapple pudding.",
+          "price": 1450,
+          "imagePath": "dessert-cups.jpg",
+          "imageAlt": "Sri Lankan pineapple pudding",
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Chocolate Ice Cream with Roasted Nuts",
+          "description": "Rich chocolate ice cream topped with roasted nuts.",
+          "price": 1250,
+          "dietary": [
+            "vegetarian",
+            "contains-nuts"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Mango Ice Cream with Hot Pineapple",
+          "description": "Mango ice cream paired with warm caramelised pineapple.",
+          "price": 1350,
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Chocolate, Vanilla, Fruit & Nut Ice Cream",
+          "description": "Three-flavour ice cream medley.",
+          "price": 1450,
+          "imagePath": "ice-cream.jpg",
+          "imageAlt": "Three-flavour ice cream",
+          "dietary": [
+            "vegetarian",
+            "contains-nuts"
+          ],
+          "verified": true
+        },
+        {
+          "name": "Vanilla Ice Cream with Fresh Coconut Dressing",
+          "description": "Vanilla ice cream finished with fresh coconut dressing.",
+          "price": 1350,
+          "dietary": [
+            "vegetarian"
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "coffee-tea",
+      "title": "Coffee & Tea",
+      "intro": "Freshly brewed espresso drinks and Ceylon tea.",
+      "items": [
+        {
+          "name": "Espresso",
+          "description": "Single shot LKR 650 · Double shot LKR 800.",
+          "price": 650,
+          "unit": "/ 800 double",
+          "imagePath": "menu/americano.jpg",
+          "imageAlt": "Freshly brewed espresso",
+          "verified": true
+        },
+        {
+          "name": "Latte",
+          "price": 850,
+          "imagePath": "menu/latte.jpg",
+          "imageAlt": "Café latte with latte art",
+          "verified": true
+        },
+        {
+          "name": "Latte Macchiato",
+          "price": 850,
+          "verified": true
+        },
+        {
+          "name": "Cappuccino",
+          "price": 750,
+          "imagePath": "menu/cappuccino.jpg",
+          "imageAlt": "Cappuccino with cocoa foam",
+          "verified": true
+        },
+        {
+          "name": "Mocha",
+          "price": 900,
+          "verified": true
+        },
+        {
+          "name": "Affogato",
+          "price": 950,
+          "verified": true
+        },
+        {
+          "name": "Americano",
+          "price": 700,
+          "verified": true
+        },
+        {
+          "name": "Pot of Ceylon Tea",
+          "description": "Served as a pot for two (2 cups).",
+          "price": 1450,
+          "unit": "2 cups",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": "Juices, Milkshakes & Soft Drinks",
+      "intro": "Freshly squeezed tropical juices, milkshakes, and chilled soft drinks.",
+      "items": [
+        {
+          "name": "Mango Juice",
+          "description": "Freshly blended Sri Lankan mango.",
+          "price": 1350,
+          "verified": true
+        },
+        {
+          "name": "Watermelon Juice",
+          "description": "Chilled fresh watermelon juice.",
+          "price": 1200,
+          "verified": true
+        },
+        {
+          "name": "Pineapple Juice",
+          "description": "Freshly pressed sweet pineapple.",
+          "price": 1350,
+          "verified": true
+        },
+        {
+          "name": "Papaya Juice",
+          "description": "Freshly blended ripe papaya.",
+          "price": 1200,
+          "imagePath": "gallery/food-fresh-juice.jpg",
+          "imageAlt": "Fresh papaya juice",
+          "verified": true
+        },
+        {
+          "name": "Lime Juice",
+          "description": "Refreshing fresh lime.",
+          "price": 950,
+          "verified": true
+        },
+        {
+          "name": "Mix Fruit Juice",
+          "description": "Seasonal tropical fruit blend.",
+          "price": 1550,
+          "verified": true
+        },
+        {
+          "name": "Milkshakes",
+          "description": "Choice of Vanilla, Banana, Chocolate, or Mango.",
+          "price": 1550,
+          "verified": true
+        },
+        {
+          "name": "Zero Cola",
+          "price": 380,
+          "verified": true
+        },
+        {
+          "name": "Cola / Fanta / Sprite / Ginger Beer / Tonic / Soda",
+          "price": 350,
+          "verified": true
+        },
+        {
+          "name": "Water",
+          "description": "Bottled still water.",
+          "priceLabel": "Ask server",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "title": "Bar, Wines & Cocktails",
+      "intro": "Local beers, spirits (50ml), wines by the glass (150ml), and house cocktails.",
+      "items": [
+        {
+          "name": "Beer Lion (Bottle)",
+          "price": 1150,
+          "imagePath": "menu/beer-lion-nova.jpg",
+          "imageAlt": "Lion Lager bottle and mug served at Nova",
+          "verified": true
+        },
+        {
+          "name": "Beer Lion (330ml)",
+          "price": 600,
+          "imagePath": "menu/beer-lion.jpg",
+          "imageAlt": "Chilled Lion Lager beer",
+          "verified": true
+        },
+        {
+          "name": "Beer Carlsberg (330ml)",
+          "price": 700,
+          "imagePath": "menu/beer-carlsberg.jpg",
+          "imageAlt": "Chilled Carlsberg beer bottle",
+          "verified": true
+        },
+        {
+          "name": "Arrack (Extra Special)",
+          "price": 1100,
+          "unit": "50ml",
+          "imagePath": "menu/arrack.jpg",
+          "imageAlt": "Sri Lankan Old Arrack",
+          "verified": true
+        },
+        {
+          "name": "Vodka",
+          "price": 1350,
+          "unit": "50ml",
+          "imagePath": "menu/vodka.jpg",
+          "imageAlt": "Chilled vodka shots with lemon",
+          "verified": true
+        },
+        {
+          "name": "Gin",
+          "price": 1350,
+          "unit": "50ml",
+          "imagePath": "menu/gin.jpg",
+          "imageAlt": "Gin served with lime and ice",
+          "verified": true
+        },
+        {
+          "name": "Red Rum",
+          "price": 1300,
+          "unit": "50ml",
+          "imagePath": "menu/rum.jpg",
+          "imageAlt": "Glass of red rum",
+          "verified": true
+        },
+        {
+          "name": "Local Brandy",
+          "price": 1450,
+          "unit": "50ml",
+          "imagePath": "menu/brandy.jpg",
+          "imageAlt": "Brandy served in a snifter glass",
+          "verified": true
+        },
+        {
+          "name": "Glass of White Wine",
+          "price": 1750,
+          "unit": "150ml",
+          "imagePath": "menu/wine-white.jpg",
+          "imageAlt": "Chilled glass of white wine",
+          "verified": true
+        },
+        {
+          "name": "Glass of Red Wine",
+          "price": 1750,
+          "unit": "150ml",
+          "imagePath": "menu/wine-red.jpg",
+          "imageAlt": "Glass of red wine",
+          "verified": true
+        },
+        {
+          "name": "Jeewaka's Special Cocktail",
+          "description": "Aperitif — Local Rum, Ginger Beer, Lemongrass & Lime.",
+          "price": 1450,
+          "badge": "House Cocktail",
+          "imagePath": "juice.jpg",
+          "imageAlt": "Jeewaka's special cocktail",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

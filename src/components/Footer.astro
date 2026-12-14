@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { site, whatsappUrl } from "@/data/site";
+import novaCrab from "@/assets/nova-crab.png";
 
-interface Props { page: "home" | "menu" | "other" }
+interface Props { page: "home" | "menu" | "gallery" | "other" }
 const home = Astro.props.page === "home";
 const h = (id: string) => (home ? `#${id}` : `/#${id}`);
 const year = new Date().getFullYear();
@@ -10,14 +12,17 @@ const year = new Date().getFullYear();
 <footer class="bg-ink pb-20 pt-8 text-sm text-foam/70 sm:pb-6" data-no-print>
   <div class="container-x flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
     <div>
-      <a href={home ? "#home" : "/"} class="display text-2xl italic text-foam">Nova</a>
+      <a href={home ? "#home" : "/"} class="inline-flex items-center gap-2.5">
+        <Image src={novaCrab} alt="" width={28} height={23} class="h-6 w-auto shrink-0 object-contain" />
+        <span class="display text-2xl italic text-foam">Nova</span>
+      </a>
       <p class="mt-1 text-foam/60">{site.landmark}, {site.address.street}, {site.address.locality}</p>
     </div>
 
     <nav aria-label="Footer">
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
         <li><a class="link-u hover:text-foam" href="/menu/">Menu</a></li>
-        <li><a class="link-u hover:text-foam" href={h("gallery")}>Gallery</a></li>
+        <li><a class="link-u hover:text-foam" href="/gallery/">Gallery</a></li>
         <li><a class="link-u hover:text-foam" href={h("about")}>About</a></li>
         <li><a class="link-u hover:text-foam" href={h("contact")}>Contact</a></li>
       </ul>

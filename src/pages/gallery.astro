@@ -1,0 +1,241 @@
+---
+import { Picture, getImage } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import ReviewsCarousel from "@/components/ReviewsCarousel.astro";
+import { photos, imgFormats, imgQuality } from "@/data/photos";
+import { galleryItems, GALLERY_CATEGORIES } from "@/data/gallery";
+import { whatsappUrl } from "@/data/site";
+
+const large = await Promise.all(
+  galleryItems.map((item) => getImage({ src: item.src, width: 1200, format: "webp", quality: imgQuality })),
+);
+---
+
+<Base
+  page="gallery"
+  title="Gallery | Nova Seafood Restaurant Bentota"
+  description="Photos of fresh seafood dishes, our garden and dining room, and guests at Nova Seafood Restaurant on Beach Road, Bentota."
+>
+  <!-- Gallery hero -->
+  <section class="relative isolate overflow-hidden bg-ink pb-16 pt-36 text-foam sm:pb-24 sm:pt-44" aria-labelledby="gallery-title" data-hero>
+    <div class="absolute inset-0 -z-20" aria-hidden="true">
+      <div class="h-full w-full" data-hero-media>
+        <Picture
+          src={photos.garden.src}
+          alt=""
+          widths={[640, 1280, 1920]}
+          sizes="100vw"
+          formats={imgFormats}
+          quality={imgQuality}
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full object-cover opacity-45"
+        />
+      </div>
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/40" aria-hidden="true"></div>
+
+    <div class="container-x" data-hero-content>
+      <a href="/" class="link-u mb-10 inline-block text-sm font-semibold text-foam/80" data-reveal="fade">← Back to homepage</a>
+      <h1 id="gallery-title" class="display text-[clamp(4rem,13vw,11rem)]" data-reveal="lines">
+        <span class="split-line"><span class="line-inner">A taste of <em class="text-ember">Nova</em></span></span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-foam/80 sm:text-xl" data-reveal="fade">
+        Fresh seafood straight off the grill, our garden and dining room on Beach Road, and evenings shared with guests.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sticky category filter bar -->
+  <nav class="sticky top-[4.75rem] z-30 -mt-7 sm:top-[5.5rem]" aria-label="Gallery categories" data-no-print>
+    <div class="container-x">
+      <ul
+        class="cat-bar inline-flex max-w-full gap-1.5 overflow-x-auto rounded-full bg-shell/90 p-1.5 shadow-[0_8px_30px_-12px_rgb(11_29_38/0.35)] ring-1 ring-ink/10 backdrop-blur-md"
+        role="tablist"
+      >
+        {
+          GALLERY_CATEGORIES.map((cat, idx) => (
+            <li role="presentation">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-filter={cat.id}
+                class:list={[
+                  "whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  idx === 0 ? "is-active" : "text-ink/70 hover:text-ink",
+                ]}
+              >
+                {cat.label}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Gallery grid -->
+  <section class="bg-shell py-14 sm:py-20" aria-label="Photo gallery">
+    <div class="container-x">
+      <div class="mb-8 flex items-baseline justify-between gap-4">
+        <p class="text-sm font-medium text-ink/65" data-gallery-count>
+          Showing {galleryItems.length} photos
+        </p>
+        <p class="text-sm text-ink/60">Tap any photo to see it larger.</p>
+      </div>
+
+      <ul
+        class="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[15rem] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[17rem]"
+        id="gallery-grid"
+        data-gallery
+      >
+        {
+          galleryItems.map((it, i) => (
+            <li
+              class={it.cls ?? "col-span-1 row-span-1"}
+              data-category={it.category}
+              data-reveal="clip"
+              data-delay={String((i % 4) * 0.06)}
+            >
+              <a
+                href={large[i].src}
+                class="group relative block h-full overflow-hidden rounded-[1.5rem] bg-sand"
+                data-caption={it.caption}
+                aria-label={`View larger: ${it.caption}`}
+              >
+                <Picture
+                  src={it.src}
+                  alt={it.alt}
+                  widths={[400, 750]}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  formats={imgFormats}
+                  quality={imgQuality}
+                  loading={i < 8 ? "eager" : "lazy"}
+                  class="h-full w-full object-cover transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.06]"
+                />
+                <span class="absolute inset-x-3 bottom-3 translate-y-2 rounded-full bg-ink/60 px-4 py-2 text-sm font-medium text-foam opacity-0 backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  {it.caption}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ReviewsCarousel />
+
+  <!-- CTA -->
+  <section class="bg-ember py-20 text-ink sm:py-24" aria-labelledby="gallery-cta-title">
+    <div class="container-x flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <h2 id="gallery-cta-title" class="display max-w-[15ch] text-[clamp(2.4rem,5.5vw,4.75rem)]" data-reveal="lines">
+        <span class="split-line"><span class="line-inner">Hungry yet?</span></span>
+        <span class="split-line"><span class="line-inner italic">Come dine with us.</span></span>
+      </h2>
+      <div class="flex flex-wrap gap-3" data-reveal="fade">
+        <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-ink">
+          Message on WhatsApp <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="/menu/" class="btn btn-line-dark">See the menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessible lightbox -->
+  <dialog
+    class="lightbox m-auto max-h-[94svh] w-[min(72rem,94vw)] overflow-hidden rounded-[1.5rem] bg-ink p-0 text-foam backdrop:bg-ink/90 backdrop:backdrop-blur-sm"
+    aria-label="Photo viewer"
+    data-lightbox
+  >
+    <figure class="m-0">
+      <img src="" alt="" class="mx-auto max-h-[78svh] w-auto" data-lightbox-img />
+      <figcaption class="px-6 pt-4 text-sm text-foam/80" data-lightbox-caption></figcaption>
+    </figure>
+    <div class="flex items-center justify-between gap-2 p-4">
+      <button type="button" class="btn btn-line-light !min-h-11" data-lightbox-prev>← Previous</button>
+      <button type="button" class="btn btn-foam !min-h-11" data-lightbox-close>Close</button>
+      <button type="button" class="btn btn-line-light !min-h-11" data-lightbox-next>Next →</button>
+    </div>
+  </dialog>
+</Base>
+
+<style>
+  .cat-bar { scrollbar-width: none; }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  [data-filter].is-active { background: var(--color-ink); color: var(--color-foam); }
+</style>
+
+<script>
+  const filterBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+  const items = [...document.querySelectorAll<HTMLLIElement>("#gallery-grid > li")];
+  const countEl = document.querySelector<HTMLElement>("[data-gallery-count]");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.filter ?? "all";
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.classList.toggle("text-ink/70", !active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      let shown = 0;
+      items.forEach((li) => {
+        const match = selected === "all" || li.dataset.category === selected;
+        li.hidden = !match;
+        if (match) shown++;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${shown} ${shown === 1 ? "photo" : "photos"}`;
+      }
+    });
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+  const allLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-gallery] a[href]")];
+  let links = allLinks;
+  const visibleLinks = () => allLinks.filter((a) => !a.closest("li")?.hidden);
+
+  if (dialog && allLinks.length && typeof dialog.showModal === "function") {
+    const img = dialog.querySelector<HTMLImageElement>("[data-lightbox-img]")!;
+    const cap = dialog.querySelector<HTMLElement>("[data-lightbox-caption]")!;
+    let current = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      current = (i + links.length) % links.length;
+      const a = links[current];
+      img.src = a.href;
+      img.alt = a.querySelector("img")?.alt ?? "";
+      cap.textContent = `${a.dataset.caption ?? ""}  ·  ${current + 1} / ${links.length}`;
+    };
+
+    allLinks.forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        opener = a;
+        links = visibleLinks();
+        show(links.indexOf(a));
+        dialog.showModal();
+        document.dispatchEvent(new CustomEvent("nova:lock"));
+      }),
+    );
+    dialog.querySelector("[data-lightbox-close]")!.addEventListener("click", () => dialog.close());
+    dialog.querySelector("[data-lightbox-prev]")!.addEventListener("click", () => show(current - 1));
+    dialog.querySelector("[data-lightbox-next]")!.addEventListener("click", () => show(current + 1));
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+    dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+    dialog.addEventListener("close", () => {
+      img.removeAttribute("src");
+      document.dispatchEvent(new CustomEvent("nova:unlock"));
+      opener?.focus();
+    });
+  }
+</script>

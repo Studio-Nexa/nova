@@ -1,8 +1,8 @@
 /**
  * Nova Seafood Restaurant — business details.
- * Edit this file to change contact details, hours or links across the whole site.
- * Items marked TODO await confirmation from management (see HANDOVER.md).
+ * Backed by src/data/site-data.json (editable via the admin backend).
  */
+import siteData from "./site-data.json";
 
 export interface HoursRow {
   days: string;
@@ -11,58 +11,35 @@ export interface HoursRow {
   closed?: boolean;
 }
 
-export const site = {
-  name: "Nova Seafood Restaurant",
-  shortName: "Nova",
-
+export interface SiteData {
+  name: string;
+  shortName: string;
   address: {
-    street: "Beach Road",
-    locality: "Bentota",
-    postalCode: "80500",
-    country: "Sri Lanka",
-    countryCode: "LK",
-  },
-  landmarkName: "Taj Bentota Resort & Spa",
-  landmark: "Opposite Taj Bentota Resort & Spa",
+    street: string;
+    locality: string;
+    postalCode: string;
+    country: string;
+    countryCode: string;
+  };
+  landmarkName: string;
+  landmark: string;
+  phoneDisplay: string;
+  phoneE164: string;
+  whatsapp: string;
+  whatsappMessage: string;
+  email: string;
+  cuisine: string[];
+  hours: HoursRow[];
+  hoursNote: string | null;
+  googleProfileUrl: string;
+  directionsUrl: string;
+  mapEmbedUrl: string;
+  tripadvisorUrl: string;
+  social: { label: string; url: string }[];
+  geo: { lat: number; lng: number } | null;
+}
 
-  phoneDisplay: "+94 77 707 2507",
-  phoneE164: "+94777072507",
-
-  // TODO: confirm this number is WhatsApp-enabled.
-  whatsapp: "94777072507",
-  whatsappMessage: "Hello Nova Seafood Restaurant, I would like to make an enquiry.",
-
-  // TODO: listed by Tripadvisor — confirm with management.
-  email: "novabentota@gmail.com",
-
-  cuisine: ["Seafood", "Sri Lankan", "Asian", "International"],
-
-  /**
-   * TODO: OPENING HOURS — third-party listings disagree (10:00–22:00 daily vs 14:30–22:00).
-   * Leave empty until management confirms. While empty, the site asks guests to call/WhatsApp.
-   * Example: [{ days: "Monday – Sunday", open: "10:00", close: "22:00" }]
-   */
-  hours: [] as HoursRow[],
-  hoursNote: null as string | null, // e.g. "Closed on Poya days"
-
-  /** TODO: replace with the official Google Business Profile share link. */
-  googleProfileUrl:
-    "https://www.google.com/maps/search/?api=1&query=Nova%20Seafood%20Restaurant%20Beach%20Road%20Bentota",
-  /** TODO: add &destination_place_id=<PLACE_ID> once the pin is verified. */
-  directionsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=Nova%20Seafood%20Restaurant%2C%20Beach%20Road%2C%20Bentota",
-  /** TODO: replace with the embed URL from the verified Google Business Profile. */
-  mapEmbedUrl:
-    "https://maps.google.com/maps?q=Nova%20Seafood%20Restaurant%2C%20Beach%20Road%2C%20Bentota&z=16&output=embed",
-  tripadvisorUrl:
-    "https://www.tripadvisor.com/Restaurant_Review-g297895-d19087811-Reviews-Nova_Seafood_Restaurant-Bentota_Galle_District_Southern_Province.html",
-
-  /** TODO: official social profiles (also used as schema.org sameAs). */
-  social: [] as { label: string; url: string }[],
-
-  /** TODO: verified pin coordinates for structured data. */
-  geo: null as { lat: number; lng: number } | null,
-} as const;
+export const site = siteData as SiteData;
 
 export function whatsappUrl(message: string = site.whatsappMessage): string {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;

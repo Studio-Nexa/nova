@@ -1,6 +1,7 @@
 ---
-import { Picture } from "astro:assets";
+import { Image, Picture } from "astro:assets";
 import Base from "@/layouts/Base.astro";
+import novaCrab from "@/assets/nova-crab.png";
 import { photos, imgFormats, imgQuality } from "@/data/photos";
 import { site, whatsappUrl } from "@/data/site";
 import { visibleMenu, formatPrice, isLive, showDrafts, hasDrafts, priceNote, marketNote, DIETARY_LABEL } from "@/data/menu";
@@ -13,10 +14,10 @@ const askUrl = whatsappUrl("Hello Nova Seafood Restaurant, I would like to ask a
 <Base
   page="menu"
   title="Menu & Prices | Nova Seafood Restaurant Bentota"
-  description="The menu at Nova Seafood Restaurant, Bentota: fresh fish, prawns, lobster, seafood platters and Sri Lankan curries, with prices in LKR."
+  description="The menu at Nova Seafood Restaurant, Bentota: starters, fresh grill seafood, Sri Lankan curries, desserts, coffee, juices, and bar menu with prices in LKR."
 >
   <!-- Menu hero -->
-  <section class="relative isolate overflow-hidden bg-ink pb-16 pt-36 text-foam sm:pb-24 sm:pt-44" aria-labelledby="menu-title" data-hero>
+  <section class="relative isolate overflow-hidden bg-ink pb-20 pt-36 text-foam sm:pb-28 sm:pt-44" aria-labelledby="menu-title" data-hero>
     <div class="absolute inset-0 -z-20" aria-hidden="true">
       <div class="h-full w-full" data-hero-media>
         <Picture src={photos.platter.src} alt="" widths={[640, 1280, 1920]} sizes="100vw" formats={imgFormats} quality={imgQuality} loading="eager" fetchpriority="high" class="h-full w-full object-cover opacity-45" />
@@ -44,9 +45,9 @@ const askUrl = whatsappUrl("Hello Nova Seafood Restaurant, I would like to ask a
 
   {
     categories.length > 1 && (
-      <nav class="sticky top-[4.75rem] z-30 sm:top-[5.5rem]" aria-label="Menu categories" data-no-print>
+      <nav class="sticky top-[4.75rem] z-30 -mt-7 sm:top-[5.5rem]" aria-label="Menu categories" data-no-print>
         <div class="container-x">
-          <ul class="cat-bar flex gap-2 overflow-x-auto rounded-full bg-shell/85 p-1.5 shadow-[0_8px_30px_-12px_rgb(11_29_38/0.35)] ring-1 ring-ink/10 backdrop-blur-md" data-cat-bar>
+          <ul class="cat-bar flex gap-2 overflow-x-auto rounded-full bg-shell/90 p-1.5 shadow-[0_8px_30px_-12px_rgb(11_29_38/0.35)] ring-1 ring-ink/10 backdrop-blur-md" data-cat-bar>
             {categories.map((c) => (
               <li>
                 <a href={`#${c.id}`} data-cat={c.id} class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-ink/70 transition-colors hover:text-ink">
@@ -60,12 +61,11 @@ const askUrl = whatsappUrl("Hello Nova Seafood Restaurant, I would like to ask a
     )
   }
 
-  <div class="container-x py-16 sm:py-24">
+  <div class="container-x py-14 sm:py-20">
     {
       showDrafts && hasDrafts && (
         <div role="note" class="mb-14 rounded-2xl border border-dashed border-ember-deep/60 bg-ember/10 p-5 text-[0.95rem] text-ink" data-no-print>
-          <strong>Preview build.</strong> Items marked “Draft” are unconfirmed placeholders from research and are hidden in the
-          production build. Replace them in <code class="rounded bg-ink/10 px-1">src/data/menu.ts</code> with the restaurant’s real menu and prices.
+          <strong>Preview build.</strong> Items marked “Draft” are unconfirmed placeholders and are hidden in the production build.
         </div>
       )
     }
@@ -86,38 +86,80 @@ const askUrl = whatsappUrl("Hello Nova Seafood Restaurant, I would like to ask a
       ) : (
         <div class="space-y-20 sm:space-y-28">
           {categories.map((c, ci) => (
-            <section id={c.id} class="menu-cat grid scroll-mt-40 gap-8 lg:grid-cols-[22rem_1fr] lg:gap-16" aria-labelledby={`${c.id}-title`}>
-              <header class="lg:sticky lg:top-44 lg:self-start">
-                <span class="text-sm font-semibold tabular-nums text-ember-deep">{String(ci + 1).padStart(2, "0")}</span>
-                <h2 id={`${c.id}-title`} class="display mt-2 text-[clamp(2.4rem,4.5vw,3.75rem)] text-ink" data-reveal="lines">
-                  <span class="split-line"><span class="line-inner">{c.title}</span></span>
-                </h2>
-                {c.intro && <p class="mt-3 text-ink/65">{c.intro}</p>}
+            <section id={c.id} class="menu-cat scroll-mt-40" aria-labelledby={`${c.id}-title`}>
+              <header class="mb-8 flex flex-col gap-3 border-b border-ink/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <span class="text-sm font-semibold tabular-nums text-ember-deep">{String(ci + 1).padStart(2, "0")}</span>
+                  <h2 id={`${c.id}-title`} class="display mt-1 text-[clamp(2.4rem,4.5vw,3.75rem)] text-ink" data-reveal="lines">
+                    <span class="split-line"><span class="line-inner">{c.title}</span></span>
+                  </h2>
+                </div>
+                {c.intro && <p class="max-w-xl text-sm text-ink/65 sm:text-base">{c.intro}</p>}
               </header>
 
-              <ul class="divide-y divide-ink/10 border-y border-ink/10">
-                {c.items.map((item) => {
+              <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {c.items.map((item, idx) => {
                   const draft = !isLive(item);
                   const price = formatPrice(item);
                   return (
-                    <li class="group py-6" data-reveal="fade">
-                      <div class="flex items-baseline gap-4">
-                        <h3 class="text-xl font-semibold text-ink sm:text-[1.35rem]">{item.name}</h3>
-                        <span class="mb-1.5 hidden flex-1 border-b border-dotted border-ink/25 sm:block" aria-hidden="true" />
-                        <p class:list={["ml-auto shrink-0 text-right font-semibold tabular-nums", draft ? "text-sm text-ember-deep" : "text-lg text-ink"]}>
-                          {price ?? "Price TBC"}
-                          {item.unit && <span class="ml-1 text-sm font-normal text-ink/60">{item.unit}</span>}
-                        </p>
+                    <li
+                      class="group flex flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-sand/50 transition-shadow duration-300 hover:shadow-[0_14px_35px_-14px_rgb(11_29_38/0.22)]"
+                      data-reveal="fade"
+                    >
+                      <div class:list={["relative aspect-[4/3] overflow-hidden", item.image ? "bg-sand" : "grid place-items-center bg-ink"]}>
+                        {item.image ? (
+                          <Picture
+                            src={item.image}
+                            alt={item.imageAlt ?? item.name}
+                            widths={[400, 700]}
+                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                            formats={imgFormats}
+                            quality={imgQuality}
+                            loading={ci === 0 && idx < 6 ? "eager" : "lazy"}
+                            class="h-full w-full object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-105"
+                          />
+                        ) : (
+                          <Image
+                            src={novaCrab}
+                            alt=""
+                            width={110}
+                            height={90}
+                            class="h-20 w-auto object-contain opacity-90 transition-transform duration-500 group-hover:scale-105"
+                          />
+                        )}
+                        {item.badge && (
+                          <span class="absolute left-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-xs font-semibold text-foam backdrop-blur">
+                            {item.badge}
+                          </span>
+                        )}
                       </div>
-                      {item.description && <p class="mt-1.5 max-w-2xl text-ink/65">{item.description}</p>}
-                      {(draft || item.dietary?.length) && (
-                        <ul class="mt-3 flex flex-wrap gap-2">
-                          {draft && <li class="rounded-full bg-ember/15 px-2.5 py-0.5 text-xs font-semibold text-ember-deep">Draft · unconfirmed</li>}
-                          {item.dietary?.map((d) => (
-                            <li class="rounded-full bg-sand px-2.5 py-0.5 text-xs font-semibold text-ink/75">{DIETARY_LABEL[d]}</li>
-                          ))}
-                        </ul>
-                      )}
+
+                      <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                        <div>
+                          <div class="flex items-start justify-between gap-3">
+                            <h3 class="text-lg font-semibold leading-snug text-ink sm:text-xl">{item.name}</h3>
+                          </div>
+                          {item.description && <p class="mt-2 text-sm leading-relaxed text-ink/70">{item.description}</p>}
+                        </div>
+
+                        <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-4">
+                          <p class:list={["font-semibold tabular-nums", draft ? "text-sm text-ember-deep" : "text-base text-ink sm:text-lg"]}>
+                            {price ?? "Price TBC"}
+                            {item.unit && <span class="ml-1 text-xs font-normal text-ink/60">{item.unit}</span>}
+                          </p>
+
+                          {(draft || item.dietary?.length) && (
+                            <ul class="flex flex-wrap gap-1.5">
+                              {draft && <li class="rounded-full bg-ember/15 px-2.5 py-0.5 text-xs font-semibold text-ember-deep">Draft</li>}
+                              {item.dietary?.map((d) => (
+                                <li class="rounded-full bg-shell px-2.5 py-0.5 text-xs font-semibold text-ink/75 ring-1 ring-ink/10">
+                                  {DIETARY_LABEL[d]}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
                     </li>
                   );
                 })}

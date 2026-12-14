@@ -1,0 +1,106 @@
+---
+import { googleReviews } from "@/data/reviews";
+import { site } from "@/data/site";
+---
+
+<section class="bg-sand py-20 sm:py-28" aria-labelledby="gallery-reviews-title" data-reviews-carousel>
+  <div class="container-x">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow mb-4 text-ember-deep" data-reveal="fade">Google reviews</p>
+        <h2 id="gallery-reviews-title" class="display text-[clamp(2.4rem,5.5vw,4.75rem)] text-ink" data-reveal="lines">
+          <span class="split-line"><span class="line-inner">What guests say</span></span>
+          <span class="split-line"><span class="line-inner italic text-ember-deep">on Google</span></span>
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href={site.googleProfileUrl} target="_blank" rel="noopener" class="link-u mr-2 text-sm font-semibold text-ink/80">
+          See all on Google →
+        </a>
+        <button
+          type="button"
+          class="grid size-11 place-items-center rounded-full border border-ink/20 bg-shell text-ink transition-colors hover:border-ink hover:bg-ink hover:text-foam disabled:opacity-40"
+          aria-label="Previous reviews"
+          data-carousel-prev
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          class="grid size-11 place-items-center rounded-full border border-ink/20 bg-shell text-ink transition-colors hover:border-ink hover:bg-ink hover:text-foam disabled:opacity-40"
+          aria-label="Next reviews"
+          data-carousel-next
+        >
+          →
+        </button>
+      </div>
+    </div>
+
+    <ul
+      class="reviews-track mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
+      role="list"
+      tabindex="0"
+      aria-label="Guest reviews from Google"
+      data-carousel-track
+    >
+      {
+        googleReviews.map((rev) => (
+          <li class="flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-[1.5rem] border border-ink/10 bg-shell p-7 sm:w-[24rem] lg:w-[26rem]">
+            <div>
+              <div class="mb-4 flex items-center justify-between gap-2">
+                <p class="text-sm tracking-[0.15em] text-ember-deep" aria-label={`${rev.rating} out of 5 stars`}>
+                  {"★".repeat(rev.rating)}
+                </p>
+                <span class="rounded-full bg-sand px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-ink/65">
+                  Google
+                </span>
+              </div>
+              <blockquote class="text-[0.98rem] leading-relaxed text-ink/85">“{rev.quote}”</blockquote>
+            </div>
+
+            <footer class="mt-6 border-t border-ink/10 pt-4">
+              <p class="font-semibold text-ink">{rev.author}</p>
+              <p class="text-xs text-ink/60">{rev.meta}</p>
+            </footer>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reviews-track {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  .reviews-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-reviews-carousel]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-carousel-track]");
+    const prev = root.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-carousel-next]");
+    if (!track || !prev || !next) return;
+
+    const step = () => {
+      const card = track.querySelector<HTMLElement>("li");
+      return (card?.offsetWidth ?? 380) + 16;
+    };
+
+    const syncButtons = () => {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", syncButtons, { passive: true });
+    window.addEventListener("resize", syncButtons, { passive: true });
+    syncButtons();
+  });
+</script>

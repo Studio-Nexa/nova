@@ -1,0 +1,32 @@
+{
+  "name": "Nova Seafood Restaurant",
+  "shortName": "Nova",
+  "address": {
+    "street": "Beach Road",
+    "locality": "Bentota",
+    "postalCode": "80500",
+    "country": "Sri Lanka",
+    "countryCode": "LK"
+  },
+  "landmarkName": "Taj Bentota Resort & Spa",
+  "landmark": "Opposite Taj Bentota Resort & Spa",
+  "phoneDisplay": "+94 77 707 2507",
+  "phoneE164": "+94777072507",
+  "whatsapp": "94777072507",
+  "whatsappMessage": "Hello Nova Seafood Restaurant, I would like to make an enquiry.",
+  "email": "info@novabentota.com | novabentota@gmail.com",
+  "cuisine": [
+    "Seafood",
+    "Sri Lankan",
+    "Asian",
+    "International"
+  ],
+  "hours": [],
+  "hoursNote": null,
+  "googleProfileUrl": "https://www.google.com/maps/search/?api=1&query=Nova%20Seafood%20Restaurant%20Beach%20Road%20Bentota",
+  "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Nova%20Seafood%20Restaurant%2C%20Beach%20Road%2C%20Bentota",
+  "mapEmbedUrl": "https://maps.google.com/maps?q=Nova%20Seafood%20Restaurant%2C%20Beach%20Road%2C%20Bentota&z=16&output=embed",
+  "tripadvisorUrl": "https://www.tripadvisor.com/Restaurant_Review-g297895-d19087811-Reviews-Nova_Seafood_Restaurant-Bentota_Galle_District_Southern_Province.html",
+  "social": [],
+  "geo": null
+}
